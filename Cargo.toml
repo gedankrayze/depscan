@@ -61,7 +61,7 @@ url = "2.5.9"
 percent-encoding = "2.3.2"
 unicode-general-category = "1.1.0"
 walkdir = "2.5.1"
-windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_Storage_FileSystem"] }
+windows-sys = { version = "0.101.0", features = ["Win32_Foundation", "Win32_Storage_FileSystem"] }
 quick-xml = { version = "0.42.0", features = ["serialize"] }
 zip = { version = "9.8.2", default-features = false, features = ["deflate"] }
 pep440_rs = "0.7.3"
