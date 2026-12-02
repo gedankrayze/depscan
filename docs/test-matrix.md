@@ -244,6 +244,7 @@ Pull-request CI runs the complete deterministic suite on Linux, macOS, and Windo
 | DS-129 | Fresh-clone snapshot, source preservation, idempotent setup, linked-worktree, exclusion-lock, symlink and session-hook tests in the automation gate |
 | DS-130 | PRs #98–101, stable workspace requirements, complete compatible lockfile, strict Clippy, all-target Rust tests and fresh warning-denying advisory audit |
 | DS-131 | v3.0.2 workspace/action/README/report/tagged acceptance alignment, frozen release gate, 16-file artifact plan and separate immutable/public native acceptance |
+| DS-132 | PRs #104–108, coordinated Rust 1.100.1 pins/image, complete dependency refresh, retained MSRV, release gate, and v3.0.3 artifact-plan/public-acceptance boundaries |
 
 ## Platform and external evidence boundary
 

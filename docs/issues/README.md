@@ -161,3 +161,4 @@ preserves access to the complete originals of 39 condensed closed records.
 | [DS-129](DS-129.md) | P2 | Closed | Install snapshot exclusions during project setup |
 | [DS-130](DS-130.md) | P2 | Closed | Complete dependency freshness after incoming PR integration |
 | [DS-131](DS-131.md) | P2 | Closed | Align and qualify the v3.0.2 maintenance release |
+| [DS-132](DS-132.md) | P2 | Closed | Qualify incoming dependencies and Rust 1.100.1 for v3.0.3 |
