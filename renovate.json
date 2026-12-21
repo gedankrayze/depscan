@@ -7,5 +7,20 @@
     "crates/**/tests/fixtures/**",
     ".github/workflows/release.yml",
     ".github/workflows/release-quality.yml"
+  ],
+  "platformAutomerge": false,
+  "packageRules": [
+    {
+      "description": "Merge stable non-major updates into develop only after every check passes and the release has aged; 0.x and major updates stay for review.",
+      "matchCurrentVersion": "!/^0/",
+      "matchUpdateTypes": ["minor", "patch", "lockfileUpdate"],
+      "automerge": true,
+      "minimumReleaseAge": "3 days"
+    },
+    {
+      "description": "Mark major-update branches so CI requests an advisory Claude triage when they open.",
+      "matchUpdateTypes": ["major"],
+      "additionalBranchPrefix": "major-"
+    }
   ]
 }

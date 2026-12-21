@@ -63,6 +63,34 @@ cleaning. A push alone does not make in-progress build outputs disposable.
 
 These checks are scoped to resources created for DepScan work, not system-wide cleanup.
 
+## Renovate automation
+
+Renovate merges stable (1.0 and later) minor, patch, and lockfile updates into
+`develop` itself after the release is three days old and every check passes
+(`renovate.json`). Updates to 0.x crates and major updates (`renovate/major-*`
+branches) stay for review. Nothing here releases: merged updates collect on one open
+`release-pending` issue, and you close it when a release ships them.
+
+Renovate PRs into `develop` that fail CI or open a major update get an advisory
+Claude triage comment from `ci.yml`. Claude reads only the collected evidence and the
+checkout and cannot write. It authenticates with workload identity federation. To
+turn it on, create the rule under Claude Console → Workload identity → Connect
+workload → GitHub Actions:
+
+- **Match:** organization `gedankrayze`, repository `depscan`, branch left blank. Allow
+  only the `pull_request` event (Advanced match options). If that panel lets you add
+  claims, also pin `actor` to `renovate[bot]` and `base_ref` to `develop`.
+- **Target:** a dedicated service account in one workspace, with the shortest token
+  lifetime.
+- **Repository variables** (Settings → Secrets and variables → Actions → Variables):
+  `ANTHROPIC_FEDERATION_RULE_ID` (`fdrl_…`), `ANTHROPIC_ORGANIZATION_ID` (the
+  Anthropic organization UUID, not GitHub's numeric ID), and `RELEASE_NOTIFY_LOGIN`
+  (the GitHub login to mention). These are identifiers, not secrets.
+
+The triage job stays skipped until both `ANTHROPIC_*` variables exist. If an exchange
+fails, the Console's Authentication events tab shows why. Adding required checks on
+`develop` later would allow `platformAutomerge`; until then it must stay `false`.
+
 ## Compact issues
 
 Aim for at most 500 words per `docs/issues/DS-*.md` record. This is a soft cap, not

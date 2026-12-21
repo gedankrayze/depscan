@@ -13,7 +13,9 @@ description: Inspect and process incoming DepScan pull requests and GitHub Actio
 4. For a failure, identify the first deterministic failing command and separate product,
    test, workflow, runner, and external-service causes. Do not rerun blindly.
 5. Reject automated changes to intentionally vulnerable or frozen fixtures unless the
-   fixture contract itself is being changed deliberately.
+   fixture contract itself is being changed deliberately. Renovate merges stable
+   non-major updates into `develop` itself; that does not authorize agent merges. Treat
+   a Claude triage comment on a Renovate PR as advisory input, not evidence.
 6. Do not edit, close, merge, label, comment, rerun, or manually delete remote branches
    until the user authorizes those mutations.
 7. Before an authorized merge, require current-head required checks, verify the source
