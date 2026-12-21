@@ -21,7 +21,8 @@ them for snapshots. This prevents new captures; it does not prune old Git object
 ## Before every authorized push
 
 Run `bash scripts/pre-push-check.sh` immediately before pushing. Process incoming
-PRs first (the outgoing `develop` → `main` PR is excluded). The check then runs
+PRs first (only this repository's outgoing `develop` → `main` PR is excluded). It
+reads GitHub through the REST API only, so it also works in cloud sessions. The check then runs
 `cargo upgrade --incompatible allow --locked`,
 `cargo update --locked`, and `cargo audit --deny warnings`.
 Install cargo-edit and cargo-audit when missing. Network/tool failures are failures,
@@ -90,6 +91,32 @@ workload → GitHub Actions:
 The triage job stays skipped until both `ANTHROPIC_*` variables exist. If an exchange
 fails, the Console's Authentication events tab shows why. Adding required checks on
 `develop` later would allow `platformAutomerge`; until then it must stay `false`.
+
+## Cloud sessions
+
+Auto-fix in a local desktop session works only while that computer is awake and the
+Claude app is open. A Claude Code cloud session keeps working with the computer off.
+To run depscan work there:
+
+1. Install the Claude GitHub App on `gedankrayze/depscan`; cloud Auto-fix requires it.
+2. Create a cloud environment with **Limited** network access and "Allow package
+   managers" checked (that allowlist covers crates.io, static.rust-lang.org, and
+   GitHub). Paste the whole of `scripts/cloud-setup.sh` as its setup script, and paste
+   it again whenever the file changes; that rebuilds the environment cache.
+3. Start or continue the session in that environment, then turn on Auto-fix for the
+   PR there.
+
+The setup script installs a checksum-pinned rustup when the image has none, the
+project and MSRV toolchains, and the cargo-edit and cargo-audit versions the
+freshness check needs. Setup that takes longer than about five minutes is not
+cached, so every session repeats it; check the timing in the first setup log.
+
+The cloud GitHub proxy rejects GraphQL, so `gh pr` and `gh issue` fail there; use
+REST calls through `gh api`. It may also refuse git access to repositories that are
+not attached to the session, including the RustSec advisory database `cargo audit`
+fetches; the setup script warns when that happens. The pre-push check then fails, so
+cloud sessions cannot push: report it and push from a local session. Never skip or
+weaken the audit to get around it. Cloud pushes follow the same rules as local ones.
 
 ## Compact issues
 

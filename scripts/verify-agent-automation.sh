@@ -12,6 +12,7 @@ required_files=(
   scripts/dev-gate.sh
   scripts/setup-project.py
   scripts/pre-push-check.sh
+  scripts/cloud-setup.sh
   scripts/check-dependency-freshness.sh
   scripts/check-issue-size.py
   docs/maintenance.md
@@ -28,6 +29,7 @@ python3 -m json.tool .codex/hooks.json >/dev/null
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s .codex/hooks/tests
 bash -n scripts/dev-gate.sh
 bash -n scripts/pre-push-check.sh
+bash -n scripts/cloud-setup.sh
 bash -n scripts/check-dependency-freshness.sh
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests
 PYTHONDONTWRITEBYTECODE=1 python3 scripts/check-issue-size.py
