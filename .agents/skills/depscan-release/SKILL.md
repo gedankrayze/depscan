@@ -22,3 +22,5 @@ configuration or creating a tag.
    startup/smoke behavior, and the published action without a binary override.
 6. Record platform-native, cross-compiled, and untested targets separately. Never infer
    one from another.
+7. After an authorized publication ships the updates it lists, close the open
+   `release-pending` issue with the release link.

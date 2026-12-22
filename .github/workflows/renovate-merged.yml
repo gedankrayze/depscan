@@ -1,0 +1,54 @@
+name: Renovate merge notice
+
+# Records each Renovate update merged into develop on one open "release-pending" issue
+# and mentions the maintainer named in the RELEASE_NOTIFY_LOGIN repository variable.
+# It never releases anything: close the issue when the updates ship.
+on:
+  pull_request:
+    branches: [develop]
+    types: [closed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: renovate-merge-notice
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    name: Record merged Renovate update
+    if: >-
+      github.event.pull_request.merged == true &&
+      github.event.pull_request.user.login == 'renovate[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Comment on the pending-release issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          NOTIFY_LOGIN: ${{ vars.RELEASE_NOTIFY_LOGIN }}
+        run: |
+          set -euo pipefail
+          label=release-pending
+          gh label create "$label" --color FBCA04 \
+            --description "Merged into develop, not yet released" --force >/dev/null
+          issue=$(gh issue list --label "$label" --state open --limit 1 \
+            --json number --jq '.[0].number // empty')
+          if [[ -z "$issue" ]]; then
+            issue_url=$(gh issue create --label "$label" \
+              --title "Unreleased dependency updates on develop" \
+              --body "Renovate updates merged into develop since the last release. Close this issue when a release ships them.")
+            issue=${issue_url##*/}
+          fi
+          mention=""
+          if [[ -n "$NOTIFY_LOGIN" ]]; then
+            mention="@$NOTIFY_LOGIN "
+          fi
+          gh issue comment "$issue" --body "${mention}Merged into develop: #$PR_NUMBER $PR_TITLE"
